@@ -218,7 +218,7 @@ grille.onclick=e=>{const i=e.target.closest('button')?.firstChild;if(i)ouvrir(i.
 voircv.onclick=()=>ouvrir('p/cv.jpg','CV de Tohouri Sidehiri',1);
 zoom.onclick=()=>zoom.close();
 // une seule vidéo à la fois ; load() rend la connexion, sinon le navigateur bloque après quelques lectures
-liste.addEventListener('play',e=>liste.querySelectorAll('video').forEach(v=>{if(v!==e.target&&v.currentTime){v.pause();v.load()}}),true);
+liste.addEventListener('play',e=>liste.querySelectorAll('video').forEach(v=>{if(v!==e.target&&(v.currentTime||!v.paused)){v.pause();v.load()}}),true);
 const boucles=document.querySelectorAll('video[loop]'),calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const vue=new IntersectionObserver(l=>l.forEach(x=>x.isIntersecting&&!calme?x.target.play().catch(()=>{}):x.target.pause()));
 boucles.forEach(v=>vue.observe(v));
